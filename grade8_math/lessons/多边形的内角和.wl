@@ -16,10 +16,10 @@ triangleCount[n_, k_] := If[k == n - 3, n - 2, k];
 splitPolygon[n_, k_] := With[{p = N[polygonVertices[n]]},
    Graphics[{
      {theme["surface"], Polygon[p]},
-     Table[With[{triangle = p[[{1, i + 1, i + 2}]], color = theme[If[OddQ[i], "before", "after"]]},
+     Table[With[{triangle = p[[{1, i + 1, i + 2}]], color = theme[If[OddQ[i], "part-a", "part-b"]]},
        {{Opacity[0.3], color, Polygon[triangle]}, {color, angleMarks[triangle]},
         Text[Style[i, font[16, ink], Bold], Mean[triangle]]}], {i, triangleCount[n, k]}],
-     {theme["edge-strong"], AbsoluteThickness[2], AbsoluteDashing[{6, 5}], Line[{p[[1]], #}] & /@ p[[3 ;; k + 2]]},
+     {theme["active"], AbsoluteThickness[2], AbsoluteDashing[{6, 5}], Line[{p[[1]], #}] & /@ p[[3 ;; k + 2]]},
      {EdgeForm[{theme["edge-strong"], AbsoluteThickness[3]}], FaceForm[], Polygon[p]},
      {theme["edge-strong"], AbsolutePointSize[7], Point[p]},
      MapIndexed[Text[Style[Subscript["A", #2[[1]]], font[17, ink]], 1.13 #1] &, p]},
@@ -31,12 +31,14 @@ splitTable[n_, k_] := Grid[
     Table[If[m < n || k == n - 3, {m, m - 3, m - 2, Row[{m - 2, " × 180° = ", 180 (m - 2), "°"}]}, {m, "？", "？", "？"}], {m, 3, n}],
     Style[#, Bold] & /@ {"边数", "对角线", "三角形", "内角和"}],
    BaseStyle -> {font[16, ink]}, Alignment -> {Center, Center}, Spacings -> {1.6, 0.7},
-   Dividers -> {False, {2 -> theme["edge-strong"]}}, Background -> {None, None, {n - 1, All} -> theme["surface"]}];
+   Dividers -> {{}, {2 -> theme["edge-strong"]}}, Background -> {None, None, {{n - 1, n - 1}, {1, 4}} -> theme["selected"]},
+   Frame -> {None, None, {{n - 1, n - 1}, {1, 4}} -> theme["selected-edge"]}];
 
+highlight[parts__] := Style[Row[{parts}], theme["highlight"]];
 splitStatus[n_, k_] := Style[
    If[k == n - 3,
-    Row[{n, " 边形：画了 ", k, " 条对角线，分成 ", n - 2, " 个三角形"}],
-    Row[{n, " 边形：已画 ", k, " 条对角线，还能再画 ", n - 3 - k, " 条"}]], font[18, ink], Bold];
+    Row[{n, " 边形：画了 ", k, " 条对角线，分成 ", highlight[n - 2, " 个三角形"]}],
+    Row[{n, " 边形：已画 ", k, " 条对角线，", highlight["还能再画 ", n - 3 - k, " 条"]}]], font[18, ink], Bold];
 
 SplitPolygonLesson[] := Manipulate[
    Grid[{{splitStatus[n, k], SpanFromLeft}, {splitPolygon[n, k], Pane[splitTable[n, k], {360, 400}, Alignment -> {Left, Center}]}}, Alignment -> Left],

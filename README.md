@@ -6,7 +6,7 @@
 
 - `util/`：绘图函数 `MathGraph.wl`、配色和字体 `Theme.wl`、笔记本样式 `LessonStyle.nb`（由 `Theme.wl` 生成）
 - `grade8_math/`：八年级内容。`知识图谱.nb` 是入口，`lessons/` 是课件，`data/` 是知识点、例题索引和资源查询缓存
-- `DESIGN.md`：视觉规范，浅色 Tide Lamp，深色 Ember Ribbon
+- `DESIGN.md`：视觉规范，浅色 Tide Lamp，深色 Spearmint Arc
 
 ## 使用
 

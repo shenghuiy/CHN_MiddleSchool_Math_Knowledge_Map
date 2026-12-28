@@ -1,8 +1,8 @@
 (* 八年级数学知识图谱。颜色和字体在 Theme.wl 中定义，数据和教材在 ../grade8_math。加载：Get["...\\MathGraph.wl", CharacterEncoding -> "UTF-8"]
-   KnowledgeGraph[]            全书紧凑图：节点不写名称，颜色和数字表示所属的章
+   KnowledgeGraph[]            全书紧凑图：节点不写名称，颜色和数字表示所属的章，圆是上册、方是下册
    KnowledgeGraph["勾股定理"]   在图中高亮，只写相关知识点的名称；参数可为知识点名、id、例题号（如 "20.1-例2"）或它们的列表
    KnowledgeGraph["Compact" -> False]、KnowledgeGraph["勾股定理", "Compact" -> False]
-                               宽图：每章一列，写出全部名称
+                               宽图：每章一列，写出全部名称，颜色和形状表示领域
    FocusGraph["20.1-例2"]      只画相关节点：向前两层先修、向后一层后续
    FocusGraph["21.3-例4", "Orientation" -> Left]   从左往右排；默认 Top，从上往下排
    RandomLesson[]              随机抽一个知识点和它的一道例题
@@ -11,7 +11,7 @@
 
 (* 重新加载时先清掉旧定义：参数写法改过的函数，旧定义会留在内核里并优先于新定义 *)
 ClearAll[KnowledgeGraph, FocusGraph, RandomLesson, TextbookPage, FindResources, resolve, label, card, exampleLink, hoverCard, hoverVertex,
-  openCard, edgeStyle, compactGraph, frameworkGraph];
+  openCard, edgeStyle, compactGraph, frameworkGraph, nodeShape, marker, legend];
 
 $mathRoot = FileNameJoin[{ParentDirectory[DirectoryName[$InputFileName]], "grade8_math"}];
 Get[FileNameJoin[{DirectoryName[$InputFileName], "Theme.wl"}], CharacterEncoding -> "UTF-8"];
@@ -41,17 +41,26 @@ stack[cols_, top_] := Association@KeyValueMap[
 rows = Max[Counts[Values[column]]];
 coords = Join[stack[column, 0], stack[priorColumn, -rows - 1]];
 
-domainColor = AssociationThread[{"数与代数", "图形与几何", "统计与概率", "综合与实践"} -> chapterColor[[{1, 2, 3, 6}]]];
-roleColor = <|"本课内容" -> theme["focus"], "先修知识" -> theme["before"], "后续知识" -> theme["after"]|>;
 ink = theme["ink"];
 nodeEdge = EdgeForm[{AbsoluteThickness[1], theme["node-edge"]}];
+(* 节点的标记是 {样式, 形状}：色弱时不能只靠颜色，所以领域和上下册同时用形状区分 *)
+shapePoints = <|"square" -> 0.88 {{-1, -1}, {1, -1}, {1, 1}, {-1, 1}}, "triangle" -> 1.3 {{-0.87, -0.5}, {0.87, -0.5}, {0, 1}}, "diamond" -> 1.25 {{-1, 0}, {0, -1}, {1, 0}, {0, 1}}|>;
+nodeShape["disk"][center_, size_] := Disk[center, size];
+nodeShape[shape_][center_, size_] := Polygon[center + size # & /@ shapePoints[shape]];
+domainMark = AssociationThread[{"数与代数", "图形与几何", "统计与概率", "综合与实践"} ->
+    MapThread[{Directive[nodeEdge, #1], #2} &, {domainColor, {"disk", "triangle", "square", "diamond"}}]];
+roleMark = <|"本课内容" -> {Directive[nodeEdge, theme["focus"]], "disk"},
+   "先修知识" -> {Directive[EdgeForm[{AbsoluteThickness[1.5], Opacity[1], theme["before-edge"]}], theme["before"]], "disk"},
+   "后续知识" -> {Directive[nodeEdge, theme["after"]], "disk"}|>;
+chapterMark = MapIndexed[{Directive[nodeEdge, #1], If[#2[[1]] <= 6, "disk", "square"]} &, chapterColor];
+priorMark = {Directive[EdgeForm[{AbsoluteThickness[1], theme["prior-edge"]}], theme["prior"]], "disk"};
 font[size_, color_] := Sequence[FontFamily -> themeFont, FontSize -> size, FontColor -> color];
 
 textbookPDF[volume_] := First[FileNames["*八年级" <> volume <> "册*.pdf", $mathRoot], None];
 volumeOf[exampleID_] := If[ToExpression[StringTake[exampleID, 2]] <= 18, "上", "下"];
 (* 点击后新开笔记本：教材原页，下面是这道例题的 FocusGraph *)
 exampleLink[id_] := With[{title = "例题 " <> id <> "  " <> examples[id, "title"]},
-   Button[MouseAppearance[Style[title, font[13, theme["link"]], Underlined], "LinkHand"],
+   Button[MouseAppearance[Style[title, font[13, theme["active"]], Underlined], "LinkHand"],
     CreateDocument[{ExpressionCell[TextbookPage[id], "Output"], ExpressionCell[Defer[FocusGraph[id]], "Input"], ExpressionCell[FocusGraph[id], "Output"]},
      WindowTitle -> title, StyleDefinitions -> styleFile],
     Appearance -> None, Method -> "Queued"]];
@@ -61,7 +70,7 @@ card[id_] := With[{t = topics[id]},
        "掌握：" <> StringRiffle[t["mastery_criteria"], "；"],
        Splice[exampleLink /@ Lookup[topicExamples, id, {}]]},
       ItemSize -> 34], font[13, ink]],
-    Background -> theme["surface"], FrameStyle -> Directive[theme["outline"], AbsoluteThickness[1.2]], RoundingRadius -> 14, FrameMargins -> 14]];
+    Background -> theme["surface"], FrameStyle -> Directive[theme["card-edge"], AbsoluteThickness[1.2]], RoundingRadius -> 14, FrameMargins -> 14]];
 
 (* 悬停 0.4 秒弹出卡片；鼠标可移入卡片点链接，离开节点和卡片后关闭。
    Tooltip 随鼠标离开而消失，里面的链接点不到；AttachCell 挂在图形内部会被裁掉，所以挂到窗口上。
@@ -86,7 +95,7 @@ openCard[id_, nb_, {x_, y_}, {sx_, sy_}] := Module[{content = card[id], width, h
   hoverCell = AttachCell[nb, content, {Left, Top}, Offset[{left, -top}, 0], {Left, Top}]];
 (* 半透明底色让名称不被连线划过 *)
 label[id_, size_, color_, position_, format_ : Identity] := Placed[hoverCard[Style[format[topics[id, "name"]], font[size, color], Background -> theme["label-back"]], id], position];
-hoverVertex[center_, id_, size_] := hoverCard[Disk[center, size], id];
+hoverVertex[shape_][center_, id_, size_] := hoverCard[nodeShape[shape][center, size], id];
 
 resolve::unknown = "找不到知识点或例题：`1`";
 resolve[list_List] := Union @@ (resolve /@ list);
@@ -102,54 +111,57 @@ roles[core_, back_] := Join[
    AssociationThread[Complement[VertexInComponent[base, core, back], core] -> "先修知识"],
    AssociationThread[core -> "本课内容"]];
 
-legend[colors_] := PointLegend[Values[colors], Style[#, font[13, ink]] & /@ Keys[colors], LegendMarkerSize -> 14, LegendLayout -> "Row"];
+marker[{style_, shape_}, size_, inner_ : Nothing] := Graphics[{style, nodeShape[shape][{0, 0}, 1], inner}, PlotRange -> 1.35, ImageSize -> size, BaselinePosition -> Scaled[0.25]];
+legend[marks_] := Style[Row[KeyValueMap[Row[{marker[#2, 20], " ", #1}] &, marks], Spacer[16]], font[13, ink]];
 
 Options[KnowledgeGraph] = {"Compact" -> True};
 KnowledgeGraph[OptionsPattern[]] := If[OptionValue["Compact"],
    compactGraph[Keys[topics], {}],
-   frameworkGraph[AssociationMap[domainColor[topics[#, "domain"]] &, Keys[topics]], {}, domainColor]];
+   frameworkGraph[AssociationMap[domainMark[topics[#, "domain"]] &, Keys[topics]], {}, domainMark]];
 KnowledgeGraph[x : _String | {__String}, OptionsPattern[]] := With[{core = resolve[x]},
    With[{role = roles[core, 1]},
-    If[OptionValue["Compact"], compactGraph[Keys[role], core], frameworkGraph[roleColor /@ role, core, roleColor]]]];
+    If[OptionValue["Compact"], compactGraph[Keys[role], core], frameworkGraph[roleMark /@ role, core, roleMark]]]];
 
 (* Graph 的边默认半透明，所以要写明 Opacity；高亮时无关的边退后 *)
 edgeStyle[core_] := # -> If[core =!= {} && IntersectingQ[List @@ #, core],
-      Directive[theme["edge-strong"], AbsoluteThickness[3], Opacity[1]],
+      Directive[theme["active"], AbsoluteThickness[3], Opacity[1]],
       Directive[theme["edge"], AbsoluteThickness[1.5], Opacity[If[core === {}, 1, 0.4]]]] & /@ edges;
 
-frameworkGraph[color_, core_, colors_] := Legended[
+frameworkGraph[mark_, core_, marks_] := Legended[
    Graph[Keys[topics], edges,
     VertexCoordinates -> Normal[coords],
-    VertexStyle -> (# -> Directive[nodeEdge, Lookup[color, #, theme["outline"]]] & /@ Keys[topics]),
-    VertexSize -> (# -> Which[MemberQ[core, #], 0.45, KeyExistsQ[color, #], 0.28, True, 0.18] & /@ Keys[topics]),
-    VertexShapeFunction -> hoverVertex,
-    VertexLabels -> (# -> label[#, If[MemberQ[core, #], 14, 10], If[KeyExistsQ[color, #], ink, theme["faint"]], After] & /@ Keys[topics]),
+    VertexStyle -> (# -> If[KeyExistsQ[mark, #], mark[#][[1]], Directive[nodeEdge, theme["outline"]]] & /@ Keys[topics]),
+    VertexSize -> (# -> Which[MemberQ[core, #], 0.45, KeyExistsQ[mark, #], 0.28, True, 0.18] & /@ Keys[topics]),
+    VertexShapeFunction -> (hoverVertex[If[KeyExistsQ[mark, #2], mark[#2][[2]], "disk"]][##] &),
+    VertexLabels -> (# -> label[#, If[MemberQ[core, #], 14, 10], If[KeyExistsQ[mark, #], ink, theme["faint"]], After] & /@ Keys[topics]),
     EdgeStyle -> edgeStyle[core],
     EdgeShapeFunction -> GraphElementData["CurvedArc", "Curvature" -> 0.3],
     Epilog -> {
       MapIndexed[Text[Style[StringRiffle[#1, "\n"], font[13, ink], Bold], {columnWidth #2[[1]], 0}, {-1, -1}] &, chapters],
       Text[Style["七年级及以前的先修知识", font[13, theme["muted"]], Bold], {columnWidth, -rows - 1.2}, {-1, 0}]},
     PlotRangeClipping -> False, ImagePadding -> {{20, 160}, {20, 70}}, ImageSize -> 2400],
-   Placed[legend[colors], Above]];
+   Placed[legend[marks], Above]];
 
-(* 紧凑图：力导向布局，位置不再表示章，改用颜色。12 种色相难以分辨，所以上下册共用 6 种色相，
-   上册深、下册浅，并在节点里写章号 *)
-chapterNumber[k_] := Style[k + 12, FontFamily -> "Arial", FontSize -> 9, Bold, FontColor -> theme[If[k <= 6, "on-deep", "on-light"]]];
+(* 紧凑图：力导向布局，位置不再表示章，改用颜色。12 种颜色难以分辨，所以上册用圆、下册用方，各 6 种颜色，
+   并在节点里写章号 *)
+chapterNumber[k_] := Style[k + 12, FontFamily -> "Arial", FontSize -> 9, Bold, FontColor -> chapterInk[[k]]];
 compactCoords = Thread[Keys[topics] -> GraphEmbedding[Graph[Keys[topics], UndirectedEdge @@@ edges], "GravityEmbedding"]];
 compactLegend = Style[Column[{
-     Grid[Partition[MapIndexed[Row[{Graphics[{nodeEdge, chapterColor[[#2[[1]]]], Disk[], Text[chapterNumber[#2[[1]]]]}, ImageSize -> 16, BaselinePosition -> Scaled[0.25]],
+     Grid[Partition[MapIndexed[Row[{marker[chapterMark[[#2[[1]]]], 22, Text[chapterNumber[#2[[1]]]]],
            " ", #1[[2]]}] &, chapters], 6], Alignment -> Left, Spacings -> {1.5, 0.5}, ItemSize -> Full],
-     Row[{Graphics[{nodeEdge, theme["prior"], Disk[]}, ImageSize -> 12, BaselinePosition -> Scaled[0.2]], " 七年级及以前的先修知识"}]}], font[12, ink]];
+     Row[{marker[priorMark, 16], " 七年级及以前的先修知识"}]}], font[12, ink]];
 
-compactGraph[shown_, core_] := With[{shownQ = AssociationThread[shown -> True]},
+compactGraph[shown_, core_] := With[{shownQ = AssociationThread[shown -> True],
+    mark = AssociationMap[If[KeyExistsQ[column, #], chapterMark[[column[#]]], priorMark] &, Keys[topics]]},
    Legended[
     Graph[Keys[topics], edges,
      VertexCoordinates -> compactCoords,
-     VertexStyle -> (# -> Directive[Which[MemberQ[core, #], EdgeForm[{AbsoluteThickness[3], theme["focus-edge"]}], KeyExistsQ[shownQ, #], nodeEdge, True, EdgeForm[theme["outline"]]],
-           If[KeyExistsQ[column, #], chapterColor[[column[#]]], theme["prior"]],
-           Opacity[If[KeyExistsQ[shownQ, #], 1, 0.25]]] & /@ Keys[topics]),
+     VertexStyle -> (# -> Directive[mark[#][[1]], If[KeyExistsQ[shownQ, #], Opacity[1], Directive[EdgeForm[theme["outline"]], Opacity[0.25]]]] & /@ Keys[topics]),
      VertexSize -> (# -> {"Scaled", Which[MemberQ[core, #], 0.034, KeyExistsQ[column, #], 0.024, True, 0.016]} & /@ Keys[topics]),
-     VertexShapeFunction -> (hoverCard[{Disk[#1, #3], If[KeyExistsQ[shownQ, #2] && KeyExistsQ[column, #2], Text[chapterNumber[column[#2]], #1], Nothing]}, #2] &),
+     (* 本课内容外面加一圈，和节点留出空隙，节点是什么颜色都看得清 *)
+     VertexShapeFunction -> (hoverCard[{nodeShape[mark[#2][[2]]][#1, #3],
+           If[KeyExistsQ[shownQ, #2] && KeyExistsQ[column, #2], Text[chapterNumber[column[#2]], #1], Nothing],
+           If[MemberQ[core, #2], {FaceForm[], EdgeForm[{AbsoluteThickness[3], Opacity[1], theme["focus-edge"]}], nodeShape[mark[#2][[2]]][#1, 1.45 #3]}, Nothing]}, #2] &),
      VertexLabels -> If[core === {}, None, # -> label[#, If[MemberQ[core, #], 15, 12], ink, After] & /@ shown],
      EdgeStyle -> edgeStyle[core], EdgeShapeFunction -> GraphElementData["Arrow", "ArrowSize" -> 0.013],
      ImageSize -> 760, ImagePadding -> {{10, If[core === {}, 10, 120]}, {10, 10}}],
@@ -177,13 +189,13 @@ FocusGraph[x_, OptionsPattern[]] := Module[{role = roles[resolve[x], 2], g, p, p
    Legended[
     Graph[VertexList[g], EdgeList[g],
      VertexCoordinates -> p,
-     VertexStyle -> (# -> Directive[nodeEdge, roleColor[role[#]]] & /@ Keys[role]),
-     VertexShapeFunction -> (hoverVertex[#1, #2, 9] &),
+     VertexStyle -> (# -> roleMark[role[#]][[1]] & /@ Keys[role]),
+     VertexShapeFunction -> ({If[role[#2] === "本课内容", {EdgeForm[], Opacity[0.2], Disk[#1, 16]}, Nothing], hoverVertex["disk"][#1, #2, 9]} &),
      VertexLabels -> (# -> label[#, 14, ink, Below, Style[wrap[line][#], Background -> theme["canvas"]] &] & /@ Keys[role]),
      EdgeStyle -> Directive[theme["edge-strong"], AbsoluteThickness[2], Opacity[1], Arrowheads[{{Medium, 1}}]],
      EdgeShapeFunction -> (Arrow[detour[#1[[{1, -1}]], p], 10] &),
      PlotRange -> size, ImagePadding -> {{50, 50}, {55, 5}}, ImageSize -> Subtract @@@ Reverse /@ size + {100, 60}],
-    Placed[legend[roleColor], Above]]];
+    Placed[legend[roleMark], Above]]];
 
 RandomLesson[] := With[{id = RandomChoice[Intersection[grade8, Keys[topicExamples]]]},
    <|"知识点" -> topics[id, "name"], "章节" -> topics[id, "chapter"], "例题" -> examples[RandomChoice[topicExamples[id]]]|>];

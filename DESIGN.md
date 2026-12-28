@@ -1,7 +1,7 @@
 # 课件视觉规范
 
 - 浅色模式：**Tide Lamp**，来源 https://stringers.io/styles/cards/tide-lamp.md
-- 深色模式：**Ember Ribbon**，来源 https://stringers.io/styles/cards/ember-ribbon.md
+- 深色模式：**Spearmint Arc**，来源 https://stringers.io/styles/cards/spearmint-arc.md
 
 两份原文都为手机界面而写。用在 Wolfram 笔记本里时：
 
@@ -9,8 +9,21 @@
 - 笔记本链接到样式文件 `LessonStyle.nb`。它由 `Theme.wl` 的 `UpdateLessonStyle[]` 生成，不要直接改它。
 - 中文一律用霞鹜文楷（LXGW WenKai），代替原文的 SF Pro / PingFang。
 - 笔记本背景只能是单色，所以浅色模式用 Tide Lamp 渐变的中间色 `#D3F0F2`，不做上下渐变。
-- Ember Ribbon 的丝带只用作标题和节标题下的分隔线；大幅丝带、顶部光晕和琥珀按钮在笔记本里没有对应的位置，不做。
-- 例外：图谱要区分 12 章，所以节点用多种颜色。界面本身（文字、边框、背景）仍守各自规范的限制。
+- Spearmint Arc 的刻度弧拉直后用作标题和节标题下的分隔线，九段，中间一段亮。工程网格、木琴头、渐变按钮和底部导航在笔记本里没有对应的位置，不做。
+- 每个标题只有一个词用 `Highlight` 样式，深色时变成薄荷绿。
+- 图谱的连线是“琴弦”：平时灰色，正在看的变薄荷绿。
+
+## 色弱
+
+不能只靠颜色传达信息，颜色之外总有第二种区分方式：
+
+| 信息 | 颜色 | 第二种方式 |
+|---|---|---|
+| 12 章（紧凑图） | 深色：上册灰阶、下册绿阶，按章由暗到亮；浅色：6 种色相 | 节点里的章号；圆是上册，方是下册 |
+| 4 个领域（宽图） | 每个领域一种 | 圆、三角、方、菱形 |
+| 本课、先修、后续 | 实心薄荷绿、深绿、灰 | 本课带光晕；深色时先修是空心环 |
+
+改深色的章颜色时，同一册内任意两色在红、绿、蓝色弱（Machado 2009）和全灰度下的 OKLab 色差（×100）都要不小于 8，和背景的对比度不小于 3:1。浅色的色相达不到这个标准，靠章号和形状区分。
 - Tide Lamp 自带的深色配色不使用。
 
 ---
@@ -180,145 +193,153 @@ Principles: one family, weight does the hierarchy. Medium (500) is the lightest 
 
 ---
 
-# 深色：Ember Ribbon
+# 深色：Spearmint Arc
 
 ```yaml
 version: alpha
-name: Ember Ribbon
-description: "A warm-black listening stage lit by one signature: layered molten sound ribbons running violet → magenta → coral → orange → gold, each with a white hairline crest. The ribbons appear large once per screen and thin everywhere else, as dividers, progress and meters. Rounded heavy type, amber primary actions, flat geometric cover art and cocoa surfaces keep the rest disciplined."
+name: Spearmint Arc
+description: "A dark, instrument-bench iOS style: green-black canvas with a faint engineering grid, heavy white grotesque headlines that turn spearmint for exactly one phrase, a segmented cents arc with a fading radial needle as the recurring data motif, one warm Canvas-drawn wooden headstock as the only non-green object, and a left-to-right mint gradient capsule for the single primary action."
 colors:
-  primary: "#FFC56B"
-  accent: "#FF7A1A"
+  primary: "#5FD49B"
+  accent: "#F4C152"
   dark:
-    canvas: "#0C0807"
-    surface: "#1B1311"
-    surface-hi: "#2A1C18"
-    hairline: "#FFFFFF14"
-    glass: "#FFFFFF1F"
-    text: "#FFF3EA"
-    secondary: "#B39A8E"
-    gold: "#FFC56B"
-    orange: "#FF7A1A"
-    coral: "#FF4D5E"
-    magenta: "#E0348F"
-    violet: "#7A3BFF"
-    strand-track: "#FFFFFF1C"
+    canvas: "#0E1110"
+    surface: "#191D1C"
+    raised: "#242928"
+    segment: "#363C3A"
+    segment-center: "#4A514F"
+    hairline: "#2C3230"
+    ink: "#FFFFFF"
+    text: "#E4E8E6"
+    secondary: "#98A19D"
+    tertiary: "#5E6663"
+    mint: "#5FD49B"
+    mint-deep: "#3BA877"
+    mint-wash: "#15291F"
+    on-mint: "#0B1F15"
+    amber: "#F4C152"
+    wood-light: "#C9752F"
+    wood-dark: "#8E4319"
+    cream: "#F2DCB8"
+    steel: "#C9CCC6"
 typography:
-  figure: { fontFamily: SF Pro Rounded, fontSize: 56px, fontWeight: 800, lineHeight: 1.0, letterSpacing: -1.6px }
-  display: { fontFamily: SF Pro Rounded, fontSize: 38px, fontWeight: 800, lineHeight: 1.08, letterSpacing: -0.8px }
-  title: { fontFamily: SF Pro Rounded, fontSize: 26px, fontWeight: 800, lineHeight: 1.1, letterSpacing: -0.5px }
-  section: { fontFamily: SF Pro Rounded, fontSize: 21px, fontWeight: 800, lineHeight: 1.15 }
-  button: { fontFamily: SF Pro Rounded, fontSize: 16px, fontWeight: 700, lineHeight: 1.0 }
-  row-title: { fontFamily: SF Pro Rounded, fontSize: 15.5px, fontWeight: 700, lineHeight: 1.2 }
-  chip: { fontFamily: SF Pro Rounded, fontSize: 13.5px, fontWeight: 700, lineHeight: 1.0 }
-  meta: { fontFamily: SF Pro Rounded, fontSize: 12.5px, fontWeight: 500, lineHeight: 1.3 }
-  eyebrow: { fontFamily: SF Pro Rounded, fontSize: 11px, fontWeight: 700, lineHeight: 1.0, letterSpacing: 1.4px }
-  tab: { fontFamily: SF Pro Rounded, fontSize: 10.5px, fontWeight: 600, lineHeight: 1.0 }
+  display: { fontFamily: SF Pro, fontSize: 29px, fontWeight: 700, lineHeight: 1.12, letterSpacing: -0.5px }
+  hero-title: { fontFamily: SF Pro, fontSize: 32px, fontWeight: 700, lineHeight: 1.1, letterSpacing: -0.7px }
+  figure: { fontFamily: SF Pro, fontSize: 46px, fontWeight: 700, lineHeight: 1.0, letterSpacing: -1px }
+  note: { fontFamily: SF Pro, fontSize: 40px, fontWeight: 700, lineHeight: 1.0 }
+  section: { fontFamily: SF Pro, fontSize: 20px, fontWeight: 700, lineHeight: 1.2 }
+  row-title: { fontFamily: SF Pro, fontSize: 17px, fontWeight: 600, lineHeight: 1.25 }
+  cta: { fontFamily: SF Pro, fontSize: 18px, fontWeight: 600, lineHeight: 1.0 }
+  body: { fontFamily: SF Pro, fontSize: 15px, fontWeight: 400, lineHeight: 1.35 }
+  meta: { fontFamily: SF Pro, fontSize: 14px, fontWeight: 400, lineHeight: 1.3 }
+  eyebrow: { fontFamily: SF Pro, fontSize: 11px, fontWeight: 600, lineHeight: 1.0, letterSpacing: 0.7px }
+  gauge-label: { fontFamily: SF Pro, fontSize: 11.5px, fontWeight: 500, lineHeight: 1.0 }
+  tab-number: { fontFamily: SF Mono, fontSize: 13.5px, fontWeight: 600, lineHeight: 1.0 }
+  tab: { fontFamily: SF Pro, fontSize: 11px, fontWeight: 500, lineHeight: 1.0 }
 rounded:
-  art-row: 14px
-  tile: 18px
-  mini-player: 20px
-  stat-tile: 22px
-  card: 30px
-  hero: 34px
-  pill: 9999px
+  badge: 6px
+  outline-pill: 10px
+  art: 12px
+  tile: 16px
+  card-small: 18px
+  card: 22px
+  hero: 24px
+  capsule: 9999px
 spacing:
-  margin: 16px
-  hero-padding: 18px
-  tile-gap: 8px
-  row-gap: 12px
-  section-top: 24px
-  section-bottom: 12px
-  chip-height: 36px
-  button-height: 46px
-  strand-height: 12px
-  bottom-inset: 170px
+  margin: 18px
+  card-padding: 16px
+  card-gap: 12px
+  section-gap: 30px
+  gauge-stroke: 11px
+  grid-step: 30px
+  cta-height: 58px
+  dock-height: 66px
 ```
 
-# Design System: Ember Ribbon (iOS)
+# Design System: Spearmint Arc (iOS)
 
-All dimensions are iOS points (front matter writes `px`; 1px = 1pt). Reference device: iPhone 17 Pro, 402pt wide. Dark mode only. Every name, cover and number is fictional; all artwork is drawn procedurally.
+All dimensions are iOS points (front matter writes `px`; 1px = 1pt). Reference device: iPhone 17 Pro, 402pt wide. Sample product: **Stillpitch**, a fictional guitar tuner and tab library.
 
 ## 1. Visual Theme & Atmosphere
 
-Ember Ribbon is a dim room with one thing glowing in it. The canvas is a **warm black** (`#0C0807`), never neutral grey or pure `#000`, with one faint radial glow from the top edge (22%, 420pt radius). On that stage sits the signature: **molten sound ribbons**. Six or seven sine bands that swell and thin along their length are stacked and coloured violet → magenta → coral → orange → gold. Each has a 1pt white crest, and the field is drawn twice: blurred 26–34pt for heat, then crisp on top.
+Spearmint Arc looks like a luthier's bench at night: almost everything is a green-leaning black (`#0E1110`), and the only light in the room is one cool spearmint LED (`#5FD49B`). A faint 30pt engineering grid (white at 3.5%) fades in across the lower two-thirds of every screen.
 
-The ribbon has two scales and a strict budget. The **field** appears once per screen: the hero card on Home, the week chart on Stats, the full-bleed stage on Now Playing. The **strand** (three bands in 12–26pt) is the system's only decorative line: it divides sections, shows progress and measures share. Nothing else is gradient-filled except the amber primary button.
+The signature is the **cents arc**: an 80° sweep cut into nine butt-capped grey segments with tick labels from −20 to +20, a white triangle riding above it, and a 3pt needle that drops radially from the arc and dissolves into nothing. Whichever segment the needle sits in turns mint. The same arc reappears on the stats screen as the weekly average drift — it is the brand's one chart shape.
+
+A Canvas-drawn **wooden headstock** (burnt orange to walnut, cream binding, steel posts) rises from the bottom of the tuner — the only warm object in a cool, flat system. Headlines are heavy white SF Pro with **exactly one phrase recoloured mint**. Selection is never a tint: it is a **black tile with a 1pt mint outline**.
 
 **Key Characteristics:**
-- Warm-black canvas `#0C0807` with one 22% radial glow from the top edge
-- Ribbon field: 6–7 bands, violet → gold, 1pt white crest, blurred twin beneath, canvas scrim under type
-- Amber primary action (gold `#FFC56B` → orange `#FF7A1A`), orange glow, warm-black label
-- Gold is the "live" colour: selected chip and tab, playing title, device name, deltas
-- Floating bottom stack: coral-washed mini player above a glass tab capsule, on a solid canvas floor
+- Green-black canvas `#0E1110` with a 30pt hairline grid, masked to fade in from 28% → 62% of screen height
+- Segmented cents arc: 9 segments, 11pt stroke, 0.9° gaps, mint on the active segment, radial needle fading mint → clear
+- One spearmint accent `#5FD49B`; amber `#F4C152` only for stars and out-of-tolerance values
+- Two-line bold headline with a single mint phrase; no nav bars, no large titles
+- Primary CTA: 58pt capsule, horizontal gradient `#3BA877 → #62D69D`, soft mint glow
+- Selected state: black fill + 1pt mint stroke (tuning card, meta chip, current chord)
 
 ## 2. Color Palette & Roles
 
-### Stage & surfaces
-- **Canvas** `#0C0807`: the only background; also the label colour on amber and gold fills.
-- **Surface** `#1B1311`: cards, tiles, inactive chips, circular icon buttons.
-- **Surface Hi** `#2A1C18`: mini player base, under a coral 42% → violet 14% wash.
-- **Hairline** white 6–10%, 1pt: heroes 10%, capsules 8%, tiles 6%.
-- **Glass** white 12% with a 14% stroke, or `ultraThinMaterial`: controls sitting on ribbons.
+### Surfaces
+- **Canvas** `#0E1110` — the only background; never pure black except inside selected tiles.
+- **Surface** `#191D1C` — cards, stat tiles, chart containers.
+- **Segment** `#363C3A` / **Segment-center** `#4A514F` — arc segments, inactive bars, staff bar lines.
 
 ### Text
-- **Text** `#FFF3EA`: headlines, row titles, glyphs. On ribbons, body copy drops to 72–74%.
-- **Secondary** `#B39A8E`: metadata, "See all", unselected tabs, timestamps.
+- **Ink** `#FFFFFF` — headlines, figures, titles.
+- **Text** `#E4E8E6` — values, fret numbers ahead of the playhead.
+- **Secondary** `#98A19D` — artists, units, gauge labels, captions.
 
-### Ember spectrum & accent discipline
-- **Violet** `#7A3BFF` → **Magenta** `#E0348F` → **Coral** `#FF4D5E` → **Orange** `#FF7A1A` → **Gold** `#FFC56B`, always in this order. Violet and magenta must be present in every ribbon; they separate this from ordinary warm-dark themes.
-- **Gold** means state: selected, playing, live device, positive delta, chart peak.
-- **Orange** means energy: waveform glyph, notification dot, saved-offline glyph, button glow.
-- **Coral** means affection: the liked heart and the mini-player wash.
+### Accent discipline
+- **Mint** `#5FD49B` — the one highlighted headline phrase, active segment and needle, the active string, played fret numbers, progress, trailing section links, selected outlines.
+- **Amber** `#F4C152` — rating stars and drift beyond ±4 cents. Never a button.
+
+Contrast: Ink on Canvas 19.0:1; Mint on Canvas 10.3:1; Secondary on Surface 6.4:1; On-mint on Mint 9.3:1.
 
 ## 3. Typography & Hierarchy
 
 | Role | Font | Size | Weight | Tracking | Use |
 |---|---|---|---|---|---|
-| Figure | SF Pro Rounded | 56pt | 800 | −1.6 | The one big stat numeral; unit 18pt 700 |
-| Display | SF Pro Rounded | 38pt | 800 | −0.8 | Hero title on the ribbon field |
-| Title | SF Pro Rounded | 26pt | 800 | −0.5 | Screen title, playing track |
-| Section | SF Pro Rounded | 21pt | 800 | 0 | Section heads |
-| Button | SF Pro Rounded | 16pt | 700 | 0 | Amber pill label |
-| Row Title | SF Pro Rounded | 15.5pt | 700 | 0 | Library rows, tiles, mini player |
-| Meta | SF Pro Rounded | 12–13.5pt | 500–600 | 0 | Subtitles, counts, timestamps |
-| Eyebrow | SF Pro Rounded | 10.5–11pt | 700 | +1.4 | All-caps labels |
+| Display | SF Pro | 29pt | 700 | −0.5 | Two-line screen headline with one mint phrase |
+| Hero title | SF Pro | 32pt | 700 | −0.7 | Song title over artwork |
+| Figure | SF Pro | 46pt | 700 | −1.0 | `±2.4` drift; unit in 17pt 500 secondary |
+| Note | SF Pro | 40pt | 700 | 0 | Detected pitch; octave in 18pt 600 secondary |
+| Section | SF Pro | 20pt | 700 | 0 | Section heads, paired with a 14pt mint link |
+| Row title | SF Pro | 17pt | 600 | 0 | Song and tuning names |
+| CTA | SF Pro | 18pt | 600 | 0 | Gradient capsule label |
+| Body / Meta | SF Pro | 15 / 14pt | 400 | 0 | Artists, captions, lyric line (italic) |
 
-Principles: one rounded family; 800 for anything named, 500–600 for anything described. All-caps only in eyebrows. Times and percentages use `.monospacedDigit()`.
+Principles: weight does the hierarchy — 700 for what you read first, 400–500 for the rest. The 11pt 600 eyebrow (+0.7 tracking) is the only all-caps role; fret numbers are SF Mono 13.5pt 600. Every number uses `.monospacedDigit()`; cents use the `¢` sign.
 
 ## 4. Component & Surface Craft
 
-- **Ribbon field**: `Canvas`, 72 samples per band. Each band is a sine centre line with a slower sine modulating its thickness. Two-stop gradient fill, 1pt 28%-white crest, blurred copy beneath, canvas scrim (0 → 62 → 97%) over the lower two thirds.
-- **Ribbon strand**: three bands on the mid-line, amplitude 24% of height, one wave per ~130pt, colour left to right. The mono version (11% white) is the track.
-- **Hero card**: 336pt tall, 34pt radius, 18pt padding. Glass eyebrow and 34pt glass ellipsis on top; display title, meta line and action row (46pt amber pill, two 46pt glass icons, overlapped 26pt listener dots) at the bottom.
-- **Amber pill / play disc**: gold → orange diagonal, warm-black glyph, shadow `orange 55% / r16 / y6`; a 76pt disc on Now Playing.
-- **Library row**: 54pt art (14pt radius; artists are circles), title, meta prefixed by a gold pin or orange saved glyph, trailing ellipsis. No separators; 12pt of air divides rows.
-- **Ribbon section header**: title, a 12pt strand fading out to the right, then the sort or "See all" label.
-- **Mini player**: 20pt radius, coral → violet wash, gold subtitle naming the output device, 2.5pt gold progress line.
-- **Tab capsule**: `ultraThinMaterial` capsule, four tabs, selected in gold. The bottom stack sits on a solid canvas floor with a 26pt fade so content never shows through.
+- **Cents arc**: centre sits one radius below the top inset; radius = (width/2 − 40) / sin 40°, so the ±20 end labels sit fully inside the frame. Segment bounds `−20, −16, −12, −7, −3, +3, +7, +12, +16, +20`. Labels 28pt outside the arc; white triangle 9–20pt outside; needle 3pt, round cap, 128pt long (78pt in the compact card).
+- **Headstock**: single Canvas, 372pt tall, bleeding off the bottom edge. Cream 3pt binding, seven faint grain strokes, six steel posts (24pt, bevel gradient), six strings that run post → nut → off-screen, the active string drawn mint.
+- **String buttons**: 44pt circles at 40pt from each edge, aligned to post rows. Idle = Raised + grey letter; tuned = Mint-wash + 1.5pt mint ring; active = solid mint, On-mint letter, 9pt halo at 16%.
+- **Cards**: Surface fill, 22pt continuous radius, 16pt padding, no border and no shadow. The one "continue" card earns a 1pt mint outline at 55%.
+- **Selected tile**: black fill + 1pt mint stroke; label turns mint.
+- **CTA capsule**: 58pt, gradient left → right, shadow `mint 22% / r18 / y8`. The floating bar behind it fades to solid canvas within its top 20%, so scrolled content never shows beside the buttons.
+- **Hero artwork**: black scrim 0% at 25% height → 60% at 62% → 85% at the bottom, keeping the title legible over the sound-hole disc.
+- **Dock**: floating capsule, 66pt, fill `#1D2221`, 1pt white 7% stroke, shadow `black 50% / r22 / y10`; four items, selected in mint, the rest tertiary.
 
 ## 5. Layout, Spacing & Rhythm
 
-- Screen margin 16pt (20pt on Now Playing); content starts 6pt below the safe area.
-- Header → 14–16pt → chips → 16pt → hero. Sections: 24pt above the title, 12pt below.
-- Now Playing stacks from the bottom up: up-next sheet, device row, transport, strand scrubber, title block, lyric pair. The ribbon stage owns the top 560pt, behind the status bar.
+- Screen margin 18pt; card gap 12pt; section gap 30pt; section head to content 14pt.
+- Headline starts 10–14pt below the status bar — there is no navigation bar on any screen.
+- Tuner stack, top to bottom: headline → instrument row (24pt) → arc (206pt) → note readout → headstock pinned to the bottom.
 
 ## 6. Data, Media & Interactive States
 
-- **Week chart**: sits in the bottom 150pt of a 296pt, 34pt-radius stat card, so the peak label clears the delta line and the next section header never half-peeks above the mini player. Seven cosine-smoothed daily values drawn as three stacked crests (100%, 68%, 38%) in violet → magenta, magenta → orange and orange → gold. The peak day gets a 9pt gold dot ringed in canvas, a dashed stem, a bold label and a gold weekday letter.
-- **Strand progress**: coloured strand masked to the progress width over the mono track. The 26pt scrubber adds a 14pt cream knob with an orange glow; 14pt meters have none.
-- **States**: selected = gold; playing = gold title + orange waveform; liked = coral heart in glass; active toggle = gold glyph with a 4pt dot; inactive = Secondary. Pressed scales to 0.97. Deltas are gold with an up-right arrow; there is no red or green.
+- **Week bars**: 22pt wide, 7pt radius, 132pt plot scaled to 50 min. Days under goal = Segment; goal met = `#2F5B47`; today = mint vertical gradient with its value above. Goal is a dashed 1pt tertiary line.
+- **Drift by string**: diverging 6pt capsule around a 2×14pt white centre tick; within ±4¢ mint, beyond it amber, with the string letter and value recoloured to match.
+- **Tab staff**: six 1pt lines, bar lines every four beats, numbers knocked out on a Surface-coloured 14pt box. Numbers behind the playhead are mint; ahead are Text. Playhead is a 2pt mint line fading at both ends.
 
 ## 7. Do's & Don'ts
 
 **Do**
-- Keep violet and magenta in every ribbon.
-- Draw every field twice (blurred, then crisp) and keep type on the canvas scrim.
-- Use the strand wherever a line, bar or track is needed.
-- Let gold mean "live or selected" and nothing else.
+- Recolour exactly one phrase per headline in mint, and make it the phrase that carries the meaning.
+- Reuse the segmented arc for any tolerance or accuracy reading instead of inventing a ring or donut.
+- Mark selection with black fill + mint outline.
 
 **Don't**
-- Don't place more than one ribbon field on a screen, or tint card backgrounds with ribbon gradients.
-- Don't use neutral greys or pure black; every dark has red-brown in it.
-- Don't introduce green, red or blue for status.
-- Don't use system `List`, grouped forms, navigation bars or row separators.
+- Don't introduce a second accent hue, a red error colour, or mint-tinted card backgrounds.
+- Don't add shadows to cards — depth comes from the three-step surface ladder.
+- Don't use photographs, system `List`/`Form` styling, or a large-title navigation bar.
