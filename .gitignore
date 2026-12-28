@@ -1,0 +1,4 @@
+# 教材有版权，自行放到 grade8_math/ 下
+*.pdf
+# Wolfram Demonstrations 的本地索引
+grade8_math/data/demonstrations.wxf

@@ -1,0 +1,254 @@
+{
+	"pythagorean theorem":{
+		"date":"2026-12-27",
+		"results":[
+			{
+				"Type":"Paclet",
+				"Name":"StianRamsnes\/MaXrd",
+				"Description":"Symmetry data and utilities related to crystallography and X-ray scattering",
+				"URL":"https:\/\/resources.wolframcloud.com\/PacletRepository\/resources\/f6a4bc83-48b1-454c-8b5d-deeb3132e1c7"
+			},
+			{
+				"Type":"Function",
+				"Name":"PythagoreanTripleQ",
+				"Description":"Determine whether a triple of integers constitutes a Pythagorean triple",
+				"URL":"https:\/\/resources.wolframcloud.com\/FunctionRepository\/resources\/PythagoreanTripleQ"
+			},
+			{
+				"Type":"Function",
+				"Name":"RightTriangleQ",
+				"Description":"Determine whether a list of side lengths can form a right triangle",
+				"URL":"https:\/\/resources.wolframcloud.com\/FunctionRepository\/resources\/RightTriangleQ"
+			},
+			{
+				"Type":"Function",
+				"Name":"PowerMean",
+				"Description":"Compute the mean of a list of numbers all taken to some power",
+				"URL":"https:\/\/resources.wolframcloud.com\/FunctionRepository\/resources\/PowerMean"
+			},
+			{
+				"Type":"Function",
+				"Name":"PowerTotal",
+				"Description":"Compute the total of a list of numbers all taken to some power",
+				"URL":"https:\/\/resources.wolframcloud.com\/FunctionRepository\/resources\/PowerTotal"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"An Intuitive Proof of the Pythagorean Theorem",
+				"Description":"Don't think. Feel!",
+				"URL":"https:\/\/demonstrations.wolfram.com\/AnIntuitiveProofOfThePythagoreanTheorem"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Da Vinci's Proof of the Pythagorean Theorem",
+				"Description":"A visual proof of the Pythagorean theorem, claimed to have been devised by the great genius of the Renaissance, Leonardo da Vinci, is presented in this Demonstration. Select any shape of a right-angled triangle with a fixed hypotenuse with the slider and proceed through the steps of the proof using ",
+				"URL":"https:\/\/demonstrations.wolfram.com\/DaVincisProofOfThePythagoreanTheorem"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Dudeney's Proof of the Pythagorean Theorem",
+				"Description":"This Demonstration shows Dudeney's proof of the Pythagorean theorem.",
+				"URL":"https:\/\/demonstrations.wolfram.com\/DudeneysProofOfThePythagoreanTheorem"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Euclid's Proof of the Pythagorean Theorem",
+				"Description":"The top two sliders choose lengths of the legs of the right triangle. The third slider converts the squares on the legs of the right triangle into parallelograms with equal area and vertical sides. The top of each square slides along a line parallel to the leg of the triangle that forms its base unt",
+				"URL":"https:\/\/demonstrations.wolfram.com\/EuclidsProofOfThePythagoreanTheorem"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Garfield's Proof of the Pythagorean Theorem",
+				"Description":"This Demonstration shows President James Garfield's elegant proof of the Pythagorean theorem. The area of the trapezoid   (step 5) can be calculated in two ways: as a trapezoid with base   and heights   and  , or as the sum of the areas of three triangles:  . Multiply through by 2 and expand the lef",
+				"URL":"https:\/\/demonstrations.wolfram.com\/GarfieldsProofOfThePythagoreanTheorem"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Mamikon's Proof of the Pythagorean Theorem",
+				"Description":"In the left diagram, line segment   is tangent to the inner circle of an annular ring. Using the \"sweep\" slider, you can sweep   through the entire area of the ring. Simultaneously, on the right, that same line segment,  —now with one end pegged to a single point—sweeps out the same area, but forms ",
+				"URL":"https:\/\/demonstrations.wolfram.com\/MamikonsProofOfThePythagoreanTheorem"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Pythagorean Theorem",
+				"Description":"The Pythagorean theorem states that in a right triangle, the square of the length of the hypotenuse ( ) is equal to the sum of the squares of the lengths of the other two sides (  and  ). In symbols,  .",
+				"URL":"https:\/\/demonstrations.wolfram.com\/PythagoreanTheorem"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Pythagorean Theorem 3D",
+				"Description":"This Demonstration shows (in six different ways) that the length   of the diagonal of a box with sides of length  ,  , and   is equal to  .",
+				"URL":"https:\/\/demonstrations.wolfram.com\/PythagoreanTheorem3D"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Pythagorean Theorem for Regular Polygons",
+				"Description":"This Demonstration illustrates the Pythagorean theorem for regular  -gons, with   ranging from 3 to 8.",
+				"URL":"https:\/\/demonstrations.wolfram.com\/PythagoreanTheoremForRegularPolygons"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Spherical Pythagorean Theorem",
+				"Description":"Define a \"proper triangle\" as a triangle having one angle equal to half the sum of its three interior angles. Call that angle the \"proper angle,\" the side opposite to it the \"hypotenuse,\" and the other two sides the \"legs.\" In Euclidean geometry, the class of proper triangles corresponds to right tr",
+				"URL":"https:\/\/demonstrations.wolfram.com\/SphericalPythagoreanTheorem"
+			}
+		]
+	},
+	"zzqxqx":{
+		"date":"2026-12-27",
+		"results":[]
+	},
+	"polygon angle sum":{
+		"date":"2026-12-27",
+		"results":[
+			{
+				"Type":"Demonstration",
+				"Name":"Sum of Exterior Angles of a Polygon",
+				"Description":"You can move the vertices to create a polygon and add vertices by alt + clicking. When you move the \"align\" slider all the way to the right, exterior angles of the polygon are aligned on a unique point and forms a full angle,  . Blue colored angles represent counter-clockwise, i.e. positive, angle a",
+				"URL":"https:\/\/demonstrations.wolfram.com\/SumOfExteriorAnglesOfAPolygon"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"The Sum of the Interior Angles of a Triangle Equals 180 Degrees by Paper Folding",
+				"Description":"In high school geometry, various manipulatives (in class demonstrations, etc.) are used to show that the sum of the interior angles of a triangle equals 180 degrees. One simple example is to have the students cut off the three angles of a paper triangle and then rearrange these so that they all shar",
+				"URL":"https:\/\/demonstrations.wolfram.com\/TheSumOfTheInteriorAnglesOfATriangleEquals180DegreesByPaperF"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Total Areas of Alternating Subtriangles in a Regular Polygon with 2n Sides",
+				"Description":"Let P be a point connected to and inside the vertices of a polygon with   sides. Number the triangles counterclockwise from   to  . Then the sum of the areas of the even-numbered triangles is equal to the sum of the areas of the odd-numbered triangles. Drag the point P to change the figure.",
+				"URL":"https:\/\/demonstrations.wolfram.com\/TotalAreasOfAlternatingSubtrianglesInARegularPolygonWith2nSi"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Adding Polygonal Numbers",
+				"Description":"A polygonal number is a natural number   such that   dots can be arrranged in an array shaped like a regular triangle, square, etc. In general, any  -gonal number is equal to the sum of the  -gonal number of the same rank and the triangular number of the previous rank. The diagram graphically illust",
+				"URL":"https:\/\/demonstrations.wolfram.com\/AddingPolygonalNumbers"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Am I in a Polygon?",
+				"Description":"This Demonstration answers two fundamental questions: 1) Am I inside a polygon? and if not, 2) What is the closest polygon? The answer to the first question is based on the summation of the angles and is exact, while the answer to the second one is an approximation based on the distance to the centr",
+				"URL":"https:\/\/demonstrations.wolfram.com\/AmIInAPolygon"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Is a Point Inside or Outside a Regular Polygon?",
+				"Description":"This Demonstration determines whether a point is inside or outside a polygon by summing the angles between adjacent vertices and the point in question. If the sum is (approximately)  , the point is inside; otherwise, it is outside.",
+				"URL":"https:\/\/demonstrations.wolfram.com\/IsAPointInsideOrOutsideARegularPolygon"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Japanese Theorem for Cyclic Polygons",
+				"Description":"The Japanese theorem for cyclic polygons states that no matter how a cyclic convex polygon is triangulated, the sum of the inradii of the triangles remains constant. This Demonstration shows random triangulations of regular polygons inscribed in a unit circle and the sum of the inradii of the triang",
+				"URL":"https:\/\/demonstrations.wolfram.com\/JapaneseTheoremForCyclicPolygons"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Pythagorean Analogs for Similar Triangles",
+				"Description":"An analog of Pythagoras' theorem is satisfied for three similar polygons of any shape constructed on the sides of a right triangle. In this Demonstration, this is illustrated with three similar triangles colored red, blue, and green. The area of the red triangle equals the sum of the areas of the bl",
+				"URL":"https:\/\/demonstrations.wolfram.com\/PythagoreanAnalogsForSimilarTriangles"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Generalized Pythagoras Theorem",
+				"Description":"When placing three similar polygons with bases at the hypotenuse and legs of a right triangle, the area of the largest is equal to the sum of the areas of the other two. The Pythagorean theorem states that result in the case when the polygons are squares. This Demonstration illustrates that the area",
+				"URL":"https:\/\/demonstrations.wolfram.com\/GeneralizedPythagorasTheorem"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Motion Planning for Robot Path around Obstacles",
+				"Description":"Motion planning seeks a continuous sequence of valid configurations for a robot to move from the initial position to the destination position. Valid configurations do not enter or collide with any obstacle. In this Demonstration, you can drag locators to change the initial and destination positions ",
+				"URL":"https:\/\/demonstrations.wolfram.com\/MotionPlanningForRobotPathAroundObstacles"
+			}
+		]
+	},
+	"exterior angles polygon":{
+		"date":"2026-12-27",
+		"results":[
+			{
+				"Type":"Demonstration",
+				"Name":"Interior and Exterior Angles of Regular Polygons",
+				"Description":"As the number of sides in a regular polygon increases, so does the size of the interior angles.",
+				"URL":"https:\/\/demonstrations.wolfram.com\/InteriorAndExteriorAnglesOfRegularPolygons"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Sum of Exterior Angles of a Polygon",
+				"Description":"You can move the vertices to create a polygon and add vertices by alt + clicking. When you move the \"align\" slider all the way to the right, exterior angles of the polygon are aligned on a unique point and forms a full angle,  . Blue colored angles represent counter-clockwise, i.e. positive, angle a",
+				"URL":"https:\/\/demonstrations.wolfram.com\/SumOfExteriorAnglesOfAPolygon"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"I Am a Regular Polygon",
+				"Description":"This basic Demonstration names regular polygons with 3 to 12 sides and gives the measures of their interior and exterior angles.",
+				"URL":"https:\/\/demonstrations.wolfram.com\/IAmARegularPolygon"
+			}
+		]
+	},
+	"interior angles":{
+		"date":"2026-12-27",
+		"results":[
+			{
+				"Type":"Demonstration",
+				"Name":"Interior and Exterior Angles of Regular Polygons",
+				"Description":"As the number of sides in a regular polygon increases, so does the size of the interior angles.",
+				"URL":"https:\/\/demonstrations.wolfram.com\/InteriorAndExteriorAnglesOfRegularPolygons"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Interior Angles of a Triangle",
+				"Description":"The interior angles of a triangle always add up to 180° (or   radians). You can see that by putting the corners together and observing the straight line that they create.",
+				"URL":"https:\/\/demonstrations.wolfram.com\/InteriorAnglesOfATriangle"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"The Interior Angles of a Triangle Sum to Pi",
+				"Description":"The interior angles of any plane triangle can together form a straight line. This is illustrated by the blue triangle, which has one vertex fixed at the origin and its two other vertices shaded in yellow and green. The two gray auxiliary triangles are congruent to the blue triangle, and are position",
+				"URL":"https:\/\/demonstrations.wolfram.com\/TheInteriorAnglesOfATriangleSumToPi"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"The Sum of the Interior Angles of a Triangle Equals 180 Degrees by Paper Folding",
+				"Description":"In high school geometry, various manipulatives (in class demonstrations, etc.) are used to show that the sum of the interior angles of a triangle equals 180 degrees. One simple example is to have the students cut off the three angles of a paper triangle and then rearrange these so that they all shar",
+				"URL":"https:\/\/demonstrations.wolfram.com\/TheSumOfTheInteriorAnglesOfATriangleEquals180DegreesByPaperF"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Analytic Solutions of the Helmholtz Equation for Some Polygons with 45 Degree Angles",
+				"Description":"This Demonstration considers the Helmholtz equation in two dimensions:   within the interior of a polygonal region  , subject to Dirichlet boundary conditions  . This equation can be applied to the mechanical vibration of plates with clamped boundaries, in which case  . Here,   is an allowed eigenfr",
+				"URL":"https:\/\/demonstrations.wolfram.com\/AnalyticSolutionsOfTheHelmholtzEquationForSomePolygonsWith45"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Oriented Triangle Angles",
+				"Description":"Drag a vertex across an edge to invert the orientation of the triangle. The angle measures give the counterclockwise rotations needed to align adjacent edges. The sum of the interior angles is always 180°, but the sum of the exterior angles is 900°.",
+				"URL":"https:\/\/demonstrations.wolfram.com\/OrientedTriangleAngles"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Repeatedly Subdividing Triangles through Special Points",
+				"Description":"Associated with every triangle are a number of special points called \"triangle centers\". Some of the best known of these include the centroid, incenter, and circumcenter; many more have been named and studied. Not all triangle centers, in fact, fall in the interior of a given triangle, but some alwa",
+				"URL":"https:\/\/demonstrations.wolfram.com\/RepeatedlySubdividingTrianglesThroughSpecialPoints"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Subtriangles Formed by Concurrent Lines Parallel to the Sides of a Triangle",
+				"Description":"Let ABC be a triangle and P be an interior point. Draw lines through P parallel to the sides of ABC that intersect AB at C' and C'', BC at A' and A'', and CA at B' and B'', with A'B'' parallel to AB, B'C'' parallel to BC, and C'A'' parallel to CA. Let  ,  ,  , and   be the areas of ABC, PA'A'', PB'B",
+				"URL":"https:\/\/demonstrations.wolfram.com\/SubtrianglesFormedByConcurrentLinesParallelToTheSidesOfATria"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"The Intersections of Extended Cevians with Three Circumcircles of Subtriangles",
+				"Description":"Let P be a point in the interior of the triangle ABC. Draw the three circumscribed circles for the triangles APB, APC, and BPC. Let X, Y, and Z be the intersections (other than P) of the extensions of AP, BP, and CP with the circles opposite A, B, and C. Then:  .",
+				"URL":"https:\/\/demonstrations.wolfram.com\/TheIntersectionsOfExtendedCeviansWithThreeCircumcirclesOfSub"
+			},
+			{
+				"Type":"Demonstration",
+				"Name":"Triangle Interior Angle Sum by Paper Folding",
+				"Description":"In the Euclidean plane, the measures of the interior angles of any triangle sum to 180 degrees. This can be demonstrated by paper folding. First, bisect each angle to find the intersection point of the three angle bisectors. Second, fold each vertex to this point to see that twice the angle sum is 3",
+				"URL":"https:\/\/demonstrations.wolfram.com\/TriangleInteriorAngleSumByPaperFolding"
+			}
+		]
+	}
+}
