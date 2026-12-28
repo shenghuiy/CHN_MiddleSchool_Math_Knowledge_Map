@@ -5,12 +5,13 @@
                                宽图：每章一列，写出全部名称，颜色和形状表示领域
    FocusGraph["20.1-例2"]      只画相关节点：向前两层先修、向后一层后续
    FocusGraph["21.3-例4", "Orientation" -> Left]   从左往右排；默认 Top，从上往下排
+   TopicTitle[{"cnm_110", "cnm_111"}]   把知识点编号变成中文标题；也可只给一个编号
    RandomLesson[]              随机抽一个知识点和它的一道例题
    TextbookPage["20.1-例2"]    教材原页；也可用 TextbookPage["下", 33]（PDF 页码）
    FindResources["pythagorean theorem"]  查资源库和 Demonstrations，结果缓存到 grade8_math/data/resource_cache.json *)
 
 (* 重新加载时先清掉旧定义：参数写法改过的函数，旧定义会留在内核里并优先于新定义 *)
-ClearAll[KnowledgeGraph, FocusGraph, RandomLesson, TextbookPage, FindResources, resolve, label, card, exampleLink, hoverCard, hoverVertex,
+ClearAll[KnowledgeGraph, FocusGraph, TopicTitle, RandomLesson, TextbookPage, FindResources, resolve, label, card, exampleLink, hoverCard, hoverVertex,
   openCard, edgeStyle, compactGraph, frameworkGraph, nodeShape, marker, legend];
 
 $mathRoot = FileNameJoin[{ParentDirectory[DirectoryName[$InputFileName]], "grade8_math"}];
@@ -197,8 +198,12 @@ FocusGraph[x_, OptionsPattern[]] := Module[{role = roles[resolve[x], 2], g, p, p
      PlotRange -> size, ImagePadding -> {{50, 50}, {55, 5}}, ImageSize -> Subtract @@@ Reverse /@ size + {100, 60}],
     Placed[legend[roleMark], Above]]];
 
+SetAttributes[TopicTitle, Listable];
+TopicTitle::unknown = "找不到知识点编号：`1`";
+TopicTitle[id_String] := If[KeyExistsQ[topics, id], topics[id, "name"], Message[TopicTitle::unknown, id]; $Failed];
+
 RandomLesson[] := With[{id = RandomChoice[Intersection[grade8, Keys[topicExamples]]]},
-   <|"知识点" -> topics[id, "name"], "章节" -> topics[id, "chapter"], "例题" -> examples[RandomChoice[topicExamples[id]]]|>];
+   <|"知识点" -> topics[id, "name"], "章节" -> topics[id, "chapter"], "例题" -> MapAt[TopicTitle, examples[RandomChoice[topicExamples[id]]], "topics"]|>];
 
 TextbookPage[exampleID_String] := TextbookPage[volumeOf[exampleID], examples[exampleID, "page"]];
 TextbookPage[volume_String, page_Integer] := With[{pdf = textbookPDF[volume]},
